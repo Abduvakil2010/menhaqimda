@@ -1,7 +1,8 @@
 from django.contrib import admin
 from .models import Skill, PortfolioImage, Services, PortfolioInfo, Blog, Priz, CustomerOpinion, User, BlogSingle
-from .forms import SkillForm, ServiceForm, PortfolioDetailsForm, BlogForm, PrizForm, CustomerOpForm, PersonalInfoForm, \
+from .forms import SkillForm, ServiceForm, PortfolioDetailsForm, BlogForm, PrizForm, CustomerOpForm, PersonalInfoForm,  \
     BlogDetailsForm
+
 
 
 class PersonalAdmin(admin.ModelAdmin):
@@ -43,6 +44,13 @@ class CustomerOpAdmin(admin.ModelAdmin):
 class BlogDetailsAdmin(admin.ModelAdmin):
     form = BlogDetailsForm
 
+from django.contrib import admin
+from .models import Portfolio
+
+class PortfolioAdmin(admin.ModelAdmin):
+    list_display = ("sarlavha", "loyiha_sana") 
+    search_fields = ("tavsif",) 
+
 
 admin.site.register(User, PersonalAdmin)
 admin.site.register(Skill, SkillAdmin)
@@ -52,3 +60,4 @@ admin.site.register(Blog, BlogAdmin)
 admin.site.register(Priz, PrizAdmin)
 admin.site.register(CustomerOpinion, CustomerOpAdmin)
 admin.site.register(BlogSingle, BlogDetailsAdmin)
+admin.site.register(Portfolio, PortfolioAdmin)

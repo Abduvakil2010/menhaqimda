@@ -14,7 +14,7 @@
                             <a href="{% url 'index' %}">Bosh sahifa</a>
                         </li>
                         <li class="breadcrumb-item">
-                            <a href="{% url 'blog_single' %}">Yutuq</a>
+                            <a href="#">Yutuq</a>
                         </li>
                         <li class="breadcrumb-item active">Yutuq haqida</li>
                     </ol>
@@ -82,7 +82,7 @@
                                     Post uchun comment yozish
                                 </h3>
                             </div>
-                            <form method="post" action="{% url 'post' blog.id %}" class="form-mf">
+                            <form method="post" action="{% url 'post' pk=blog.id %}" class="form-mf">
                                 {% csrf_token %}
                                 <div class="row">
                                     <div class="col-md-6 mb-3">
@@ -104,8 +104,8 @@
                                         </div>
                                     </div>
                                     <div class="col-md-12">
-                                        <button type="submit" class="button button-a button-big button-rouded">Send
-                                            Message
+                                        <button type="submit" class="button button-a button-big button-rouded">Xabar
+                                            Yuborish
                                         </button>
                                     </div>
                                 </div>
@@ -114,7 +114,7 @@
                     </div>
                     <div class="col-md-4">
                         <div class="widget-sidebar sidebar-search">
-                            <h5 class="sidebar-title">Search</h5>
+                            <h5 class="sidebar-title">Qidirish</h5>
                             <div class="sidebar-content">
                                 <form method="get" action="{% url 'blog_single' %}">
                                     <div class="input-group">

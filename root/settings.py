@@ -39,10 +39,11 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'root.urls'
 
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [str(BASE_DIR.joinpath('templates'))],
+        'DIRS': [os.path.join(BASE_DIR, 'templates')],  # bu yerga e’tibor
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -65,11 +66,18 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
         'NAME': 'portfolio_1',
         'USER': 'postgres',
-        'PASSWORD': 1,
+        'PASSWORD': '10.l516ma',
         'HOST': 'localhost',
-        'PORT': 5433,
+        'PORT': '5432',
     }
 }
+#
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
+#     }
+# }
 
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
@@ -92,9 +100,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/4.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'uz'     
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Tashkent'
 
 USE_I18N = True
 
@@ -122,6 +130,6 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 # EMAIL_USE_SSL = False
-EMAIL_HOST_USER = 'mirsidiq3421@gmail.com'
-EMAIL_HOST_PASSWORD = 'yeiglqethdvmfald'
+EMAIL_HOST_USER = 'tolegenovaduvakil@gmail.com'
+EMAIL_HOST_PASSWORD = 'scfrphpjtuwfuzif'
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER

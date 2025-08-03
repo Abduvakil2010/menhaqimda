@@ -2,71 +2,96 @@
 {% load static %}
 {% block container %}
 
-    <div class="hero hero-single route bg-image"
-         style="background-image: url({% static 'assets/img/overlay-bg.jpg' %})">
-        <div class="overlay-mf"></div>
-        <div class="hero-content display-table">
-            <div class="table-cell">
-                <div class="container">
-                    <h2 class="hero-title mb-4">Portfolio Details</h2>
-                    <ol class="breadcrumb d-flex justify-content-center">
-                        <li class="breadcrumb-item">
-                            <a href="{% url 'index' %}">Home</a>
-                        </li>
-                        <li class="breadcrumb-item active">Portfolio Details</li>
-                    </ol>
-                </div>
+<div class="hero hero-single route bg-image"
+     style="background-image: url({% static 'assets/img/overlay-bg.jpg' %})">
+    <div class="overlay-mf"></div>
+    <div class="hero-content display-table">
+        <div class="table-cell">
+            <div class="container">
+                <h2 class="hero-title mb-4">Portfolio tafsilotlari</h2>
+                <ol class="breadcrumb d-flex justify-content-center">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'index' %}">Home</a>
+                    </li>
+                    <li class="breadcrumb-item active">Portfolio tafsilotlari</li>
+                </ol>
             </div>
         </div>
     </div>
+</div>
 
-    <main id="main">
+<main id="main">
+    <!-- ======= Portfolio Details Section ======= -->
+    <section id="portfolio-details" class="portfolio-details">
+        <div class="container">
 
-        <!-- ======= Portfolio Details Section ======= -->
-        <section id="portfolio-details" class="portfolio-details">
-            <div class="container">
+            <div class="row gy-4">
 
-                <div class="row gy-4">
+                <!-- Rasmlar slayderi -->
+                <div class="col-lg-8">
+                    <div class="portfolio-details-slider swiper">
+                        <div class="swiper-wrapper align-items-center">
+                            {% for image in portfolio.images.all %}
+                                <div class="swiper-slide">
+                                    <img src="{{ image.image.url }}" alt="">
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
 
-                    <div class="col-lg-8">
-                        <div class="portfolio-details-slider swiper">
-                            <div class="swiper-wrapper align-items-center">
+                <!-- Loyihaning tafsilotlari -->
+                <div class="col-lg-4">
+                    <div class="portfolio-info">
+                        <h3>Project information</h3>
+                        <ul>
+                            <li><strong>Category</strong>: {{ portfolio.category }}</li>
+                            <li><strong>Client</strong>: 
+                                {% if portfolio.client_url %}
+                                    <a href="{{ portfolio.client_url }}">{{ portfolio.client }}</a>
+                                {% else %}
+                                    {{ portfolio.client }}
+                                {% endif %}
+                            </li>
+                            <li><strong>Project date</strong>: {{ portfolio.project_date|date:"d M, Y" }}</li>
+                            <li><strong>Project URL</strong>: 
+                                <a href="{{ portfolio.project_url }}">{{ portfolio.project_url }}</a>
+                            </li>
 
-                                {% for image in portfolio.images.all %}
-                                    <div class="swiper-slide">
-                                        <img src="{{ image.image.url }}" alt="">
-                                    </div>
-                                {% endfor %}
+                            {% if portfolio.technologies %}
+                                <li><strong>Technologies</strong>: {{ portfolio.technologies }}</li>
+                            {% endif %}
+                        </ul>
+                    </div>
 
+                    <div class="portfolio-description mt-4">
+                        <h4>Loyiha haqida</h4>
+                        <p>{{ portfolio.example_detail|linebreaks }}</p>
+                    </div>
+
+                    {% if portfolio.client_feedback %}
+                        <div class="portfolio-feedback mt-4">
+                            <h4>Mijoz fikri</h4>
+                            <p>{{ portfolio.client_feedback }}</p>
+                        </div>
+                    {% endif %}
+
+                    {% if portfolio.demo_video_url %}
+                        <div class="portfolio-video mt-4">
+                            <h4>Demo video</h4>
+                            <div class="ratio ratio-16x9">
+                                <iframe src="{{ portfolio.demo_video_url }}" frameborder="0" allowfullscreen></iframe>
                             </div>
-                            <div class="swiper-pagination"></div>
                         </div>
-                    </div>
-
-                    <div class="col-lg-4">
-                        <div class="portfolio-info">
-                            <h3>Project information</h3>
-                            <ul>
-                                <li><strong>Category</strong>: {{ portfolio.category }}</li>
-                                <li><strong>Client</strong>: <a href="{{ portfolio.client_url }}"> {{ portfolio.client }}</a></li>
-                                <li><strong>Project date</strong>: {{ portfolio.project_date|date:"d M, Y" }}</li>
-                                <li><strong>Project URL</strong>: <a
-                                        href="{{ portfolio.project_url }}">{{ portfolio.project_url }}</a></li>
-                            </ul>
-                        </div>
-                        <div class="portfolio-description">
-                            <h2>This is an example of portfolio detail</h2>
-                            <p>
-                                {{ portfolio.example_detail|linebreaks }}
-                            </p>
-                        </div>
-                    </div>
-
+                    {% endif %}
                 </div>
 
             </div>
-        </section><!-- End Portfolio Details Section -->
 
-    </main><!-- End #main -->
+        </div>
+    </section><!-- End Portfolio Details Section -->
+
+</main><!-- End #main -->
 
 {% endblock %}

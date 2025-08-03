@@ -1,6 +1,7 @@
 from django.contrib.auth.models import AbstractUser
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
+from datetime import date
 
 
 class User(models.Model):
@@ -100,3 +101,12 @@ class Comment(models.Model):
     post_id = models.ForeignKey('main.Blog', on_delete=models.CASCADE)
     text = models.TextField()
     created_at = models.DateTimeField(auto_now=True)
+
+
+class Portfolio(models.Model):
+    sarlavha = models.CharField("Sarlavha", max_length=200, default="Mening loyiham")
+    tavsif = models.TextField("Tavsif", blank=True, null=True)
+    loyiha_sana = models.DateField("Loyiha sanasi", default=date.today)
+
+    def __str__(self):
+        return self.sarlavha

@@ -4,6 +4,7 @@ from httpx import post
 from django.http import HttpResponse
 from django.core.mail import send_mail
 from django.conf import settings
+from django.shortcuts import get_object_or_404
 
 from .models import Skill, Services, PortfolioImage, PortfolioInfo, Blog, Priz, CustomerOpinion, BlogSingle, User, \
     Comment
@@ -38,7 +39,7 @@ def home(request):
     main_portfolio = PortfolioInfo.objects.all()
     image_portfolio = PortfolioInfo.objects.all()
     personal_info = User.objects.all()
-    users = User.objects.filter(id=request.user.id).first()
+    users = User.objects.first()
     return render(request, 'index.html',
                   {'skills': skills, 'services': services, 'blog': blog, 'priz': priz,
                    'customer_opinion': customer_opinion, 'main_portfolios': main_portfolio, 'personal': personal_info,
@@ -46,9 +47,9 @@ def home(request):
 
 
 def blog_single(request):
+    article = Blog.objects.get(id=1)  # Misol
     blog = Blog.objects.all()
-    blog_article = BlogSingle.objects.all()
-    return render(request, 'blog-single.html', {'blog_article': blog_article, 'blog': blog})
+    return render(request, 'blog-single.html', {'blog_article': article, 'blog': blog})
 
 
 def portfolio_details(request, id):
